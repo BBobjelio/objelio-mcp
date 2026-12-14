@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "de.objelio/immobiliensuche",
+  "title": "Objelio Immobiliensuche",
+  "description": "Search apartments, houses and plots for sale in Germany (no rentals), listed by real estate agents.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.objelio.de/ki-assistenten",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.objelio.de/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://www.objelio.de/symbol/objelio-symbol-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://www.objelio.de/symbol/objelio-symbol.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ]
+}
