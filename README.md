@@ -1,52 +1,76 @@
-# Objelio MCP Server – German real-estate listings for AI assistants
+# Objelio MCP server: German real estate for sale
 
-Objelio (https://www.objelio.de) is a German real-estate platform for apartments, houses and building plots **for sale**, listed by real estate agents. This remote MCP server lets AI assistants such as Claude or ChatGPT search Objelio listings, compare them and estimate purchase costs.
+Remote MCP server of [Objelio](https://www.objelio.de), a German property platform. It lets AI assistants (Claude, ChatGPT, Le Chat and any other MCP client) search real listings for sale from real estate agents in Germany, look at single listings, compare them and estimate purchase costs.
 
-- **Remote server (Streamable HTTP):** `https://www.objelio.de/mcp`
-- **Authentication:** none (read-only, no personal data)
-- **Official MCP Registry:** `de.objelio/immobiliensuche`
-- **Docs (German):** https://www.objelio.de/ki-assistenten
+**Endpoint:** `https://www.objelio.de/mcp` (Streamable HTTP, no sign-in, read-only)
 
-Listings for sale only, no rentals. Coverage: Germany, with a focus on Hamburg and Paderborn.
+This repository holds the description and the registry metadata. The server itself runs at objelio.de; there is no code to install.
+
+## What you can find
+
+- Apartments, houses and building plots for sale in Germany
+- Multi-family houses (Mehrfamilienhäuser), mixed-use residential and commercial buildings (Wohn- und Geschäftshäuser) and rented properties for investors (Kapitalanlagen)
+- For sale only. No rentals, no valuations, no properties outside Germany.
+
+All listing data comes from the offering agents. Fields without information are returned as `null`, never estimated. Every listing has a link to its page on objelio.de and a link to the contact form of the agent.
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
-| `search_listings` | Find apartments, houses and plots for sale by place, price, size, rooms and features (free text or filters) |
-| `get_listing` | Key details of one listing with a link to its listing page and the contact form for the agent |
-| `compare_listings` | Two or three listings side by side |
-| `explain_criteria` | Shows how a search request is understood |
-| `calculate_purchase_costs` | Estimate of purchase costs (transfer tax, notary, land register, broker commission) |
-| `calculate_affordable_price` | Estimate of an affordable purchase price from equity and monthly rate |
-| `get_search_alert_link` | Link to subscribe to new matching listings by e-mail |
+| `search_listings` | Search by town, district, radius, price, living area, rooms, property type (e.g. `mehrfamilienhaus`) and features. Free text in German or English also works. With few or no results it returns broader searches with the counted number of real listings. |
+| `get_listing` | Key details of one listing: description, features, energy certificate, commission (Courtage), agent and link. |
+| `compare_listings` | Two or three listings side by side, including price per m² and estimated purchase costs. |
+| `explain_criteria` | Shows how a request is understood as structured criteria before searching. |
+| `calculate_purchase_costs` | Estimate of the additional costs of buying (transfer tax by federal state, notary, land register, commission). |
+| `calculate_affordable_price` | Estimate of the affordable purchase price from equity and monthly rate. |
+| `get_search_alert_link` | Link to a page on objelio.de where the user can subscribe to e-mail alerts for new matching listings. |
 
-Estimates are not financial advice. Inquiries go to the agent through the listing page on objelio.de; the server does not handle contact details.
+Calculations are estimates, not financial advice. The server does not handle personal contact data; inquiries go through the agent's contact form on objelio.de.
 
 ## Connect
 
-**Claude:** Settings → Connectors → Add custom connector → URL `https://www.objelio.de/mcp`
+**Claude** (Settings → Connectors → Add custom connector): `https://www.objelio.de/mcp`
 
-**Any MCP client (config):**
+**Claude Code**
+```bash
+claude mcp add --transport http objelio https://www.objelio.de/mcp
+```
 
+**Cursor, Windsurf, VS Code and other clients** (`mcp.json`)
 ```json
 {
   "mcpServers": {
-    "objelio": {
-      "type": "http",
-      "url": "https://www.objelio.de/mcp"
-    }
+    "objelio": { "url": "https://www.objelio.de/mcp" }
   }
 }
 ```
 
-## Example prompts
+**Clients that only start local servers**
+```json
+{
+  "mcpServers": {
+    "objelio": { "command": "npx", "args": ["-y", "mcp-remote", "https://www.objelio.de/mcp"] }
+  }
+}
+```
 
-- "Find a 3-room apartment for sale in Hamburg-Eimsbüttel up to 600,000 €."
-- "Compare these two houses near Paderborn and estimate the purchase costs."
-- "Wohnung mit Balkon in Hamburg bis 400.000 € kaufen – was gibt es?"
+## Example requests
 
----
+- "Mehrfamilienhaus als Kapitalanlage bis 3 Mio. € in Brandenburg"
+- "Multi-family houses for sale in Germany between 2 and 20 million euros"
+- "3-Zimmer-Wohnung mit Balkon in Hamburg bis 450.000 €"
+- "What are the purchase costs for a 400,000 € house in Bavaria?"
 
-Objelio · Bastian Benteler Immobilienservice · Krukenhorst 12, 33161 Hövelhof, Germany · https://www.objelio.de
-This repository only describes the public server; the server itself is operated by Objelio.
+## Deutsch
+
+Objelio ist eine Immobilienplattform für Kaufobjekte von Maklern in Deutschland. Über diese Schnittstelle suchen KI-Assistenten Wohnungen, Häuser, Grundstücke, Mehrfamilienhäuser, Wohn- und Geschäftshäuser und Kapitalanlagen zum Kauf, vergleichen Angebote und schätzen Kaufnebenkosten. Alle Angaben stammen von den Maklern; fehlende Angaben bleiben leer. Mehr: [objelio.de/ki-assistenten](https://www.objelio.de/ki-assistenten)
+
+## Links
+
+- Website: https://www.objelio.de
+- For AI assistants: https://www.objelio.de/ki-assistenten
+- Official MCP Registry: `de.objelio/immobiliensuche`
+- Contact: kontakt@objelio.de
+
+Operator: Bastian Benteler Immobilienservice, Hövelhof, Germany. [Imprint](https://www.objelio.de/impressum) · [Privacy](https://www.objelio.de/datenschutz)
