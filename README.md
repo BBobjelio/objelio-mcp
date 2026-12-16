@@ -1,5 +1,7 @@
 # Objelio MCP server: German real estate for sale
 
+[![Objelio Immobiliensuche MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/de.objelio/immobiliensuche/badges/score.svg)](https://glama.ai/mcp/connectors/de.objelio/immobiliensuche)
+
 Remote MCP server of [Objelio](https://www.objelio.de), a German property platform. It lets AI assistants (Claude, ChatGPT, Le Chat and any other MCP client) search real listings for sale from real estate agents in Germany, look at single listings, compare them and estimate purchase costs.
 
 **Endpoint:** `https://www.objelio.de/mcp` (Streamable HTTP, no sign-in, read-only)
@@ -55,6 +57,10 @@ claude mcp add --transport http objelio https://www.objelio.de/mcp
 }
 ```
 
+## Try it on Glama
+
+The [Glama listing](https://glama.ai/mcp/connectors/de.objelio/immobiliensuche) lets you browse the tools, check the quality score and test the server online with the [MCP Inspector](https://glama.ai/mcp/inspector), no installation needed.
+
 ## Example requests
 
 - "Mehrfamilienhaus als Kapitalanlage bis 3 Mio. € in Brandenburg"
@@ -71,6 +77,7 @@ Objelio ist eine Immobilienplattform für Kaufobjekte von Maklern in Deutschland
 - Website: https://www.objelio.de
 - For AI assistants: https://www.objelio.de/ki-assistenten
 - Official MCP Registry: `de.objelio/immobiliensuche`
+- Glama: https://glama.ai/mcp/connectors/de.objelio/immobiliensuche
 - Contact: kontakt@objelio.de
 
 Operator: Bastian Benteler Immobilienservice, Hövelhof, Germany. [Imprint](https://www.objelio.de/impressum) · [Privacy](https://www.objelio.de/datenschutz)
